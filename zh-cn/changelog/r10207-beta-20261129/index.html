@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="zh-CN" data-basepath="/aegisite" data-lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="theme-color" content="#fff">
+
+  <script>
+  (function () {
+    try {
+      var stored = localStorage.getItem('theme');
+      var mode = stored === 'dark' || stored === 'light' ? stored : 'auto';
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var dark = mode === 'dark' || (mode === 'auto' && prefersDark);
+      document.documentElement.setAttribute('data-theme-mode', mode);
+      document.documentElement.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
+      document.documentElement.toggleAttribute('data-dark-mode', dark);
+    } catch (error) {}
+  })();
+  </script>
+  <script>
+  (function () {
+    try {
+      var STORAGE = 'aegisite-lang';
+      var basepath = "/aegisite";
+      var supported = ["en", "zh-cn"];
+      var defaultLang = "en";
+  
+      function stripBase(pathname) {
+        if (basepath && pathname.indexOf(basepath) === 0) {
+          pathname = pathname.slice(basepath.length) || '/';
+        }
+        return pathname || '/';
+      }
+  
+      function withBase(path) {
+        if (!path) path = '/';
+        if (path.charAt(0) !== '/') path = '/' + path;
+        return (basepath || '') + path;
+      }
+  
+      function langFromPath(pathname) {
+        var p = stripBase(pathname);
+        for (var i = 0; i < supported.length; i++) {
+          var lang = supported[i];
+          if (lang === defaultLang) continue;
+          if (p === '/' + lang || p.indexOf('/' + lang + '/') === 0) return lang;
+        }
+        return defaultLang;
+      }
+  
+      function homePath(lang) {
+        if (lang === defaultLang) return '/';
+        return '/' + lang + '/';
+      }
+  
+      function isHomePath(pathname) {
+        var p = stripBase(pathname);
+        if (p === '/' || p === '/index.html') return true;
+        for (var i = 0; i < supported.length; i++) {
+          var lang = supported[i];
+          if (lang === defaultLang) continue;
+          if (p === '/' + lang || p === '/' + lang + '/' || p === '/' + lang + '/index.html') return true;
+        }
+        return false;
+      }
+  
+      function detectBrowserLang() {
+        var list = [];
+        if (navigator.languages && navigator.languages.length) {
+          list = navigator.languages;
+        } else if (navigator.language) {
+          list = [navigator.language];
+        }
+        for (var i = 0; i < list.length; i++) {
+          var tag = String(list[i] || '').toLowerCase().replace(/_/g, '-');
+          if (!tag) continue;
+          if (tag === 'zh-cn' || tag === 'zh-hans' || tag === 'zh-sg' || tag.indexOf('zh-cn') === 0 || tag.indexOf('zh-hans') === 0) {
+            if (supported.indexOf('zh-cn') !== -1) return 'zh-cn';
+          }
+          if (tag === 'zh' || tag.indexOf('zh-') === 0) {
+            if (supported.indexOf('zh-cn') !== -1) return 'zh-cn';
+          }
+          if (tag === 'en' || tag.indexOf('en-') === 0) {
+            if (supported.indexOf('en') !== -1) return 'en';
+          }
+          if (supported.indexOf(tag) !== -1) return tag;
+        }
+        return defaultLang;
+      }
+  
+      var path = location.pathname || '/';
+      var current = langFromPath(path);
+      var stored = null;
+      try { stored = localStorage.getItem(STORAGE); } catch (e) {}
+  
+      if (stored && supported.indexOf(stored) === -1) stored = null;
+  
+      // First visit: remember browser preference.
+      if (!stored) {
+        stored = detectBrowserLang();
+        try { localStorage.setItem(STORAGE, stored); } catch (e) {}
+      }
+  
+      // Soft auto-switch: only on language home pages, avoid breaking deep EN/ZH links.
+      if (stored && stored !== current && isHomePath(path)) {
+        var target = withBase(homePath(stored));
+        if (target !== path && target !== path + '/') {
+          location.replace(target);
+          return;
+        }
+      }
+  
+      // Visiting a language page updates the preference (covers manual switcher clicks).
+      try { localStorage.setItem(STORAGE, current); } catch (e) {}
+    } catch (error) {}
+  })();
+  </script>
+
+  <link rel="stylesheet" href="/aegisite/css/site.css">
+  <link rel="stylesheet" href="/aegisite/css/site-overrides.css">
+
+  
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  
+  <title>r10207 beta 20261129 - Aegisub</title>
+  
+  <meta name="description" content="Aegisub is a free, cross-platform open source tool for creating and modifying subtitles. Aegisub makes it quick and easy to time subtitles to audio, and features many powerful tools for styling them, including a built-in real-time video preview.">
+  
+  <link rel="canonical" href="https://mirimirim.github.io/aegisite/zh-cn/changelog/r10207-beta-20261129/">
+
+  <link rel="alternate" type="application/rss+xml" href="/aegisite/index.xml">
+  <link rel="icon" href="/aegisite/favicon.ico" sizes="any">
+  <link rel="icon" href="/aegisite/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/aegisite/apple-touch-icon.png">
+  <link rel="manifest" href="/aegisite/site.webmanifest">
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+          "@type": "Organization",
+          "@id": "https://mirimirim.github.io/aegisite#/schema/organization/1",
+        "name": "Aegisub",
+        "url": "https://mirimirim.github.io/aegisite",
+        "sameAs": [
+          ""
+          , "https://github.com/AmusementClub/Aegisub"
+        ],
+          "logo": {
+            "@type": "ImageObject",
+            "@id": "https://mirimirim.github.io/aegisite#/schema/image/1",
+            "url": "https://mirimirim.github.io/aegisite/logo-aegisub.png",
+            "width": 512,
+            "height": 512,
+            "caption": "Aegisub"
+          },
+          "image": {
+            "@id": "https://mirimirim.github.io/aegisite#/schema/image/1"
+          }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://mirimirim.github.io/aegisite#/schema/website/1",
+        "url": "https://mirimirim.github.io/aegisite",
+        "name": "Aegisub",
+        "description": "Aegisub is a free, cross-platform open source tool for creating and modifying subtitles. Aegisub makes it quick and easy to time subtitles to audio, and features many powerful tools for styling them, including a built-in real-time video preview.",
+          "publisher": {
+            "@id": "https://mirimirim.github.io/aegisite#/schema/organization/1"
+          }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "/zh-cn/changelog/r10207-beta-20261129/",
+        "url": "/zh-cn/changelog/r10207-beta-20261129/",
+        "name": "r10207 beta 20261129",
+        "isPartOf": {
+          "@id": "https://mirimirim.github.io/aegisite#/schema/website/1"
+        },
+          "about": {
+            "@id": "https://mirimirim.github.io/aegisite#/schema/organization/1"
+          },
+        "breadcrumb": {
+          "@id": "/zh-cn/changelog/r10207-beta-20261129/#/schema/breadcrumb/1"
+        },
+        "primaryImageOfPage": {
+          "@id": "/zh-cn/changelog/r10207-beta-20261129/#/schema/image/2"
+        },
+        "inLanguage": "zh-CN",
+        "potentialAction": [{
+          "@type": "ReadAction", "target": ["/zh-cn/changelog/r10207-beta-20261129/"]
+        }]
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "/zh-cn/changelog/r10207-beta-20261129/#/schema/image/2",
+        "url": "https://mirimirim.github.io/aegisite/img/logo-1280.png",
+        "contentUrl": "https://mirimirim.github.io/aegisite/img/logo-1280.png",
+        "caption": "r10207 beta 20261129"
+      }
+    ]
+  }
+  </script>
+
+</head>
+
+<body class="content list">
+  <div class="sticky-top">
+  <div class="header-bar"></div>
+  <header class="navbar navbar-expand-md navbar-light doks-navbar">
+    <nav class="container-fluid flex-wrap flex-md-nowrap" aria-label="Main navigation">
+      <a class="navbar-brand p-0 me-auto" href="/aegisite/" aria-label="Aegisub">
+        Aegisub
+      </a>
+      <button class="btn btn-menu d-block d-md-none order-5" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDoks" aria-controls="offcanvasDoks" aria-label="Open main menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="offcanvas offcanvas-end border-0 py-md-1" tabindex="-1" id="offcanvasDoks" data-bs-backdrop="true" aria-labelledby="offcanvasDoksLabel">
+        <div class="header-bar d-md-none"></div>
+        <div class="offcanvas-header d-md-none">
+          <h2 class="h5 offcanvas-title ps-2" id="offcanvasDoksLabel"><a class="text-dark" href="/aegisite/">Aegisub</a></h2>
+          <button type="button" class="btn-close text-reset me-2" data-bs-dismiss="offcanvas" aria-label="Close main menu"></button>
+        </div>
+        <div class="offcanvas-body px-4">
+          <h3 class="h6 text-uppercase mb-3 d-md-none">Main</h3>
+          <ul class="nav flex-column flex-md-row ms-md-n3">
+                  <li class="nav-item">
+                    <a class="nav-link ps-0 py-1" href="/aegisite/zh-cn/downloads/">下载</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link ps-0 py-1 active" href="/aegisite/zh-cn/changelog/">更新日志</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link ps-0 py-1" href="/aegisite/zh-cn/docs/">文档</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link ps-0 py-1" href="https://github.com/AmusementClub/Aegisub/issues">Bug 追踪</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link ps-0 py-1" href="/aegisite/zh-cn/blog/">博客</a>
+                  </li>
+          </ul>
+          <hr class="text-black-50 my-4 d-md-none">
+          <h3 class="h6 text-uppercase mb-3 d-md-none">Socials</h3>
+          <ul class="nav flex-column flex-md-row ms-md-auto me-md-n5 pe-md-4">
+                <li class="nav-item">
+                  <a class="nav-link ps-0 py-1" href="https://github.com/AmusementClub/Aegisub" aria-label="GitHub">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-cap="round" stroke-linejoin="round" class="feather feather-github"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>                  <small class="ms-2 d-md-none">GitHub</small>
+                  </a>
+                </li>
+          </ul>
+        </div>
+      </div>
+      <div class="dropdown order-md-1 theme-switcher">
+        <button id="mode" class="btn btn-doks-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-display="static" aria-label="Theme: Auto" title="Theme: Auto" data-mode="auto">
+          <span class="theme-icon theme-auto"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><line x1="8" y1="20" x2="16" y2="20"></line><line x1="12" y1="16" x2="12" y2="20"></line></svg></span>
+          <span class="theme-icon theme-dark"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
+          <span class="theme-icon theme-light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
+          <span class="theme-label d-none d-lg-inline" data-theme-label>Auto</span>
+          <span class="dropdown-caret"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end shadow rounded border-0 theme-menu" aria-labelledby="mode">
+          <li><button class="dropdown-item theme-option current" type="button" data-theme-value="auto" aria-current="true">Auto</button></li>
+          <li><button class="dropdown-item theme-option" type="button" data-theme-value="dark">Dark</button></li>
+          <li><button class="dropdown-item theme-option" type="button" data-theme-value="light">Light</button></li>
+        </ul>
+      </div>
+      <div class="dropdown order-md-2">
+        <button class="btn btn-doks-light dropdown-toggle" id="doks-languages" data-bs-toggle="dropdown" aria-expanded="false" data-bs-display="static">
+          ZH
+          <span class="dropdown-caret"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-down"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end shadow rounded border-0" aria-labelledby="doks-languages">
+              <li><a class="dropdown-item" rel="alternate" href="/aegisite/changelog/r10207-beta-20261129/" hreflang="en" lang="en">English</a></li>
+              <li><a class="dropdown-item current" aria-current="true" href="/aegisite/zh-cn/changelog/r10207-beta-20261129/">简体中文</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+  </div>
+
+
+  <div class="wrap container-fluid" role="document">
+    <div class="content">
+
+
+<div class="row justify-content-center">
+  <div class="col-md-12 col-lg-10 col-xl-8">
+    <article>
+      <h1>r10207 beta 20261129</h1>
+      <p><strong>Beta 通道</strong> GHA 快照（无 GitHub Release）。r10207 (d4cad8cc2)，相对 <a href="/aegisite/zh-cn/changelog/beta-20261019">r10164 beta-20261019</a> 的变更。</p>
+      <p><strong>更新提示：</strong></p>
+      <ul>
+      <li>请从 <a href="https://github.com/ArrowChrono/Aegisub/actions/runs/46253964315">Actions</a> 下载 <code>aegisub-win-x64-portable.zip</code></li>
+      <li>可以只覆盖 exe，主要依赖库无更新</li>
+      <li>如果需要完整 Lua 工作区调试功能需要复制 <code>runtimes/LuaLS</code> 目录</li>
+      <li>简体中文翻译有更新，如需要可以从 <a href="https://github.com/ArrowChrono/Aegisub/actions/runs/44932399054">Actions</a> 下载</li>
+      </ul>
+      <h3 id="编辑与界面">编辑与界面</h3>
+      <ul>
+      <li>字体选择对话框
+      <ul>
+      <li>新增 <strong>缩放和间距</strong> 实时编辑：可直接调整水平缩放（<code>\fscx</code>）、垂直缩放（<code>\fscy</code>）与字间距（<code>\fsp</code>），同样支持在视频上实时预览</li>
+      <li>新增 <strong>快速选字</strong> 面板：支持在「最近使用」与「收藏字体」列表间切换，单击填入预览、双击直接确认，支持右键菜单管理与清空；「最近使用」会去除 <code>@</code> 竖排前缀后再去重、记录与回填（显式选择的竖排字体仍保留字幕中的 <code>@</code> 前缀）</li>
+      <li><code>Preferences &gt; General &gt; Recently Used Lists</code> 新增 <strong>Fonts</strong>（<code>Subtitle/Font/Recent Limit</code>，默认 16，最大 100；设为 0 可清空最近字体列表并暂停记录）</li>
+      </ul>
+      </li>
+      <li>窗口命令：在所有桌面平台注册最小化（<code>app/minimize</code>）、最大化（<code>app/maximize</code>）与全部前置（<code>app/bring_to_front</code>）命令，支持绑定快捷键</li>
+      <li>一些 bug 修复
+      <ul>
+      <li>同义词词典：修复切换语言或禁用词典时未先取消挂起的异步加载任务，导致旧词典随后覆盖生效的问题</li>
+      <li>字幕栏：修复初次切换列可见性时因旧配置列表长度不足导致的显示状态异常</li>
+      <li>粘贴覆盖：修正 Fields 区域控件的父窗口归属，消除 wxWidgets 布局父级警告</li>
+      <li>编辑框：修复启动时在重新指定父窗口前设置 sizer 触发的 wx 断言问题</li>
+      </ul>
+      </li>
+      </ul>
+      <h3 id="可视化排版">可视化排版</h3>
+      <ul>
+      <li>移除实验性的 Skia 视频工具绘制路径与对应设置项（<code>Video/Skia Tools/Enabled</code>）</li>
+      <li>Z 轴旋转：修复普通 OpenGL 绘制下填充网格内部边线外露、与按住拖拽快照轮廓不一致的问题，统一只绘制内外圆轮廓与扇区端盖</li>
+      <li>矢量裁剪（Vector Clip）：
+      <ul>
+      <li>修复连续追加三次贝塞尔曲线时控制点读取刚追加段而再次发生偏移的问题</li>
+      <li>修复控制多边形短于 8 像素时细分为 0 导致的除零异常</li>
+      <li>修复多轮廓（多 <code>m</code> 命令）下插入与删除片段时闭合边和后续轮廓连接错误的问题</li>
+      <li>修正矢量缩放因子移位计算的未定义行为</li>
+      </ul>
+      </li>
+      <li>缩放工具：修复按住 <code>Alt</code> 锁定比例拖拽时主导轴初始缩放为 0 引发的除零与无效预览数值问题</li>
+      <li>测量工具：修复 Windows 下鼠标捕获拖拽期间按 <code>Esc</code> 无法转发至当前可视化工具取消手势的问题</li>
+      <li>运动追踪：
+      <ul>
+      <li>修复选项网格行列数写死导致的 wxGridSizer 断言错误</li>
+      <li>修复 Apply 在状态准备完成前替换字幕行并受异常中断导致的状态不一致与悬空引用问题</li>
+      </ul>
+      </li>
+      <li>通用交互：鼠标捕获期间忽略指针进出边界事件，避免误改或中断正在进行的拖拽；修复几何链接下双击第二下覆盖首击选区导致隐藏选中行丢失的问题</li>
+      </ul>
+      <h3 id="视频--字幕渲染">视频 / 字幕渲染</h3>
+      <ul>
+      <li>视频：修复字幕像素未变化时直接跳过渲染却丢失新帧元数据与可视化快照的问题</li>
+      <li>CSRI：修复多视频会话在不同线程销毁时并发调用 <code>csri_close</code> 引发崩溃的问题</li>
+      </ul>
+      <h3 id="音频">音频</h3>
+      <ul>
+      <li>XAudio2：修复因普通的 PnP / 会话通知无故重建并中断正常音视频播放，仅在实际发生引擎关键错误或 <code>XAUDIO2_E_DEVICE_INVALIDATED</code> 时触发重建恢复</li>
+      </ul>
+      <h3 id="自动化与字幕格式">自动化与字幕格式</h3>
+      <ul>
+      <li>Lua Export：修复设置迁出 Script Info 后保存 ASS 项目遗漏 Export 滤镜配置、以及解析键名保留协议分隔符与尾部空白被修剪的问题</li>
+      <li>TXT 导入：修复解析说话人分隔符时只消费 1 字节而非完整分隔符长度的问题，避免多字符或 UTF-8 分隔符残留在对话文本中或被截断</li>
+      </ul>
+      <h3 id="其他">其他</h3>
+      <ul>
+      <li>Windows 长路径与临时文件：修复超过 <code>MAX_PATH</code> 的字幕或 FFMS2 索引无法打开/恢复的问题；临时文件映射关闭时优先使用 POSIX unlink 语义</li>
+      <li>更新字体选择与运动追踪相关简体中文翻译</li>
+      </ul>
+      <h3 id="构建与测试">构建与测试</h3>
+      <ul>
+      <li>CMake 尊重显式传入的 <code>CMAKE_CXX_CLANG_TIDY</code> 设置（支持置空禁用），不再仅依赖构建脚本中的额外环境变量开关</li>
+      <li>修复若干单元测试与 smoke 目标的头文件依赖及并发/GUI 自动化测试稳定性问题</li>
+      </ul>
+
+    </article>
+  </div>
+</div>
+    </div>
+  </div>
+  <footer class="footer text-muted">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-8 order-last order-lg-first">
+          <ul class="list-inline">
+            <li class="list-inline-item">Powered by <a class="text-muted" href="https://lunet.io/">Lunet</a>. <br/> Copyright (c) AegiSite <a href="https://github.com/Aegisub/aegisite/graphs/contributors">contributors</a>.</li>
+          </ul>
+        </div>
+        <div class="col-lg-8 order-first order-lg-last text-lg-end">
+          <ul class="list-inline">
+                <li class="list-inline-item"><a href="/aegisite/zh-cn/privacy-policy/">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/aegisite/js/site.js" defer></script>
+  <script src="/aegisite/js/site-defer.js" defer></script>
+
+  
+</body>
+</html>
